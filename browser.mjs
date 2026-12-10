@@ -26,6 +26,40 @@ try {
  await page.evaluate(()=>document.fonts.ready);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobile horizontal overflow');
  await page.screenshot({path:'proof/mobile.png',fullPage:true});
+ for (const width of [1366,390]) {
+   await page.setViewportSize({width,height:900});
+   await page.reload();
+   await page.getByText('Plan my last ride',{exact:true}).click();
+   await expect(page.getByRole('complementary',{name:'Exit pass',exact:true})).toHaveCount(0);
+   const calc=page.getByRole('button',{name:'Calculate leave-by time'});
+   await calc.click();
+   assert.equal(await page.getByLabel('Departure time').evaluate(input=>input.validity.valueMissing),true);
+   await page.getByLabel('Departure time').fill('00:08');
+   await page.getByLabel('Walk in minutes').fill('-1');
+   await calc.click();
+   const custom=page.getByRole('complementary',{name:'Custom ride plan'});
+   await expect(custom).toHaveCount(0);
+   assert.equal(await page.getByLabel('Walk in minutes').evaluate(input=>input.validity.rangeUnderflow),true);
+   await page.getByLabel('Walk in minutes').fill('16');
+   await page.getByLabel('Step-free exit').check();
+   await calc.click();
+   await expect(custom.locator('.stub-deadline strong')).toHaveText('23:48');
+   await expect(custom.getByText('The day before departure')).toBeVisible();
+   await expect(custom.getByText('Night shuttle')).toHaveCount(0);
+   await page.getByLabel('Boarding buffer').check();
+   await expect(custom.locator('.stub-deadline strong')).toHaveText('23:45');
+   await page.evaluate(()=>window.print=()=>document.body.dataset.printed='true');
+   await page.getByRole('button',{name:'Print my ride plan'}).click();
+   assert.equal(await page.locator('body').getAttribute('data-printed'),'true');
+   await page.emulateMedia({media:'print'});
+   await expect(page.locator('.workspace')).toBeHidden();
+   await expect(custom).toBeVisible();
+   await page.emulateMedia({media:'screen'});
+   await page.screenshot({path:'proof/custom-'+width+'.png',fullPage:true,animations:'disabled'});
+   await page.getByRole('button',{name:'Catch the train'}).click();
+   await expect(custom).toHaveCount(0);
+   await expect(deadline).toHaveText('22:50');
+ }
  assert.deepEqual(errors,[]);
  console.log('Verified production build on desktop and mobile, interactive controls, printed state, and no page exceptions.');
 } finally {await browser.close();await new Promise(r=>server.httpServer.close(r))}

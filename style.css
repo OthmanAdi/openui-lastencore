@@ -1,1 +1,190 @@
-*{box-sizing:border-box}body{background:#18151f;color:#f7f2ff;font-family:Arial,sans-serif;--lilac:#d4adff;--muted:#bcb2c9}main{max-width:1250px;margin:auto;padding:0 5vw}header{height:68px;border-bottom:1px solid #443e4d;display:flex;align-items:center;gap:12px;letter-spacing:1.6px}header strong{font:800 21px 'Barlow Condensed',sans-serif}header small{margin-left:auto;color:var(--muted)}small,.kicker,.song time,footer,.settings b,.legend,.setlist b{font:11px/1.5 Consolas,monospace;letter-spacing:1px}.logo{font-size:38px;line-height:1;color:var(--lilac)}.layout{display:grid;grid-template-columns:1.55fr 1fr;gap:6.5%;align-items:start;padding:36px 0}.workspace,.ticket{min-width:0}.kicker{color:var(--muted);margin:0 0 12px}.kicker i{display:inline-block;width:7px;height:7px;background:#ffc677;border-radius:50%;margin-right:6px}.kicker span{color:var(--lilac);padding:0 5px}h1{font:800 clamp(66px,7vw,106px)/.79 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:-.03em;margin:12px 0 16px}h1 em{font-style:normal;color:var(--lilac)}.intro{color:#d1c9da;font:15px/1.45 Arial;margin:0 0 18px;max-width:430px}.modes{display:flex;gap:6px;margin-bottom:19px}button{font:700 14px Arial;cursor:pointer;border:none;padding:12px 15px;border-radius:3px}.modes button{background:#302a3a;color:#e3dbea}.modes [aria-pressed=true]{background:var(--lilac);color:#24152f}.map{background:#201c2a;border:1px solid #433b50;overflow:hidden}.map>.line,.legend{padding:9px 13px}.line{display:flex;align-items:center;justify-content:space-between;gap:8px}.map .line{color:#c3b4d6}.map svg{width:100%;display:block}.legend{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;border-top:1px solid #433b50;color:var(--muted);letter-spacing:0}.legend b{color:#eadcf8}.settings{margin-top:11px}.settings label{border-bottom:1px solid #413a4b;padding:10px 0;display:flex;align-items:center;gap:9px;cursor:pointer;font-size:14px}.settings input{width:17px;height:17px;accent-color:var(--lilac)}.settings b{margin-left:auto;color:#d4adff}.ticket{position:relative;background:#f4dfb7;color:#241e26;padding:21px 24px 24px;box-shadow:7px 8px 0 #302839;margin:5px 0 0;border-radius:4px}.ticket:after{content:'';height:7px;background:linear-gradient(135deg,#f4dfb7 25%,transparent 25%) -5px 0,linear-gradient(225deg,#f4dfb7 25%,transparent 25%) -5px 0;background-size:11px 11px;position:absolute;bottom:-7px;left:0;right:0}.cap{border-bottom:2px solid #352938;padding-bottom:10px}.ticket h2{font:800 34px/.94 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:16px 0}.ticket .setlist,.stub-deadline,.fallback{border-top:1px dashed #938064;padding:12px 0}.setlist .line{margin-bottom:5px}.setlist b{letter-spacing:0}.song{display:flex;align-items:center;gap:7px;padding:4px 0;font-size:14px}.song i{font-style:normal;color:#634971}.song time{margin-left:auto;letter-spacing:0}.stub-deadline strong{display:block;font:800 clamp(68px,7.3vw,110px)/.93 'Barlow Condensed',sans-serif;letter-spacing:-.035em}.stub-deadline span{display:block;font-size:14px;margin-top:8px}.fallback p{margin:2px 0;font-size:14px;line-height:1.5}.barcode{height:25px;margin:6px 0 14px;background:repeating-linear-gradient(90deg,#2c2029 0 2px,transparent 2px 4px,#2c2029 4px 5px,transparent 5px 10px,#2c2029 10px 14px,transparent 14px 17px,#2c2029 17px 18px,transparent 18px 22px)}.actions{display:flex;gap:6px}.actions button{background:#2b2232;color:white;flex:1}.actions .subtle{background:transparent;color:#2b2232;border:1px solid}button:focus-visible,input:focus-visible{outline:3px solid #ec8c36;outline-offset:3px}.issued .cap{color:#3a5736}footer{border-top:1px solid #443e4d;color:#b9adbf;padding:14px 0 22px;letter-spacing:0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}@media(min-width:1500px){main{padding:0 50px}}@media(max-width:740px){main{padding:0 20px}.layout{grid-template-columns:1fr;gap:20px;padding:24px 0}.map text{font-size:14px}.ticket{margin-bottom:12px}.intro{max-width:100%}header{height:53px}header small{font-size:9px}h1 br{display:none}h1 em:before{content:' '}.ticket .stub-deadline strong{font-size:82px}}@media print{body{background:white;color:black}header,.workspace,footer,.actions{display:none}.layout{display:block}.ticket{max-width:340px;box-shadow:none;border:1px solid #333}.ticket:after{display:none}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* Hallmark 2.0 | Last Encore | live-show photography and a printed departure stub */
+/* Review: the concert choice leads into a live ticket. */
+/* Waiver 26b: every Last Encore control is available in all plan states. */
+:root {
+  --night: #171615;
+  --olive: #26241f;
+  --olive-light: #343129;
+  --border: #524d42;
+  --ink: #32201a;
+  --paper: #ffdfa2;
+  --paper-line: #b27b51;
+  --paper-edge: #d29d6a;
+  --ember: #ff8252;
+  --route: #ff9569;
+  --dim: #e0d1bf;
+  --white: #fff3e7;
+  --black: #140c09;
+  --shade: #1d100cc9;
+  --shadow: #10090788;
+  --focus: #eaa351;
+  --print-paper: #fffaf0;
+  --print-ink: #1d100c;
+  --issued: #355231;
+  --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --body: Arial, sans-serif;
+  --times: Consolas, monospace;
+}
+* {box-sizing: border-box}
+html, body {overflow-x: clip}
+body {margin: 0; background: var(--night); color: var(--white); font: 16px/1.5 var(--body)}
+main {max-width: 1280px; padding: 0 clamp(16px, 4vw, 56px); margin: auto}
+header {display: flex; align-items: center; gap: 12px; min-height: 60px; padding-block: 8px; border-bottom: 1px solid var(--border)}
+header strong {font: 800 24px/1 var(--display)}
+header small {margin-left: auto; text-align: right; color: var(--dim)}
+.logo {color: var(--ember); line-height: 0}
+.layout {display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr); gap: clamp(16px, 3vw, 40px); align-items: start; padding: clamp(16px, 3.2vw, 44px) 0}
+.workspace, .ticket {min-width: 0}
+.hero {
+  position: relative; isolation: isolate; overflow: clip; min-height: 358px; padding: clamp(20px, 3.4vw, 48px);
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start;
+  background: var(--olive) url('/gatehouse-hall.webp') center 53% / cover no-repeat;
+}
+.hero::before {
+  content: ''; position: absolute; z-index: -1; inset: 0;
+  background: linear-gradient(90deg, var(--shade), transparent 95%), linear-gradient(0deg, var(--black), transparent 67%);
+}
+h1 {
+  font: 800 clamp(4.4rem, 7.5vw, 7.1rem)/.82 var(--display);
+  text-transform: uppercase; text-wrap: balance; letter-spacing: -.025em; max-width: 9ch;
+  overflow-wrap: break-word; min-width: 0; margin: 0 0 16px;
+}
+.intro {margin: 0 0 16px; max-width: 37ch; color: var(--white)}
+.modes {display: flex; flex-wrap: wrap; gap: 8px}
+button {
+  font: 700 .88rem/1.25 var(--body); cursor: pointer; min-height: 44px;
+  padding: 8px 16px; border: 1px solid transparent; border-radius: 2px;
+  transition: background .16s ease, color .16s ease, transform .16s ease;
+}
+button:active {transform: translateY(1px)}
+button:focus-visible, input:focus-visible {outline: 3px solid var(--focus); outline-offset: 3px}
+.ticket button:focus-visible {outline-color: var(--ink)}
+.modes button {color: var(--white); background: var(--olive); border-color: var(--border)}
+.modes button:hover {border-color: var(--ember)}
+.modes [aria-pressed=true] {background: var(--ember); color: var(--ink); border-color: var(--ember)}
+.settings {margin: 16px 0}
+.settings h2, .map h2 {margin: 0; font: 800 1.55rem/1.1 var(--display)}
+.settings label {
+  border-bottom: 1px solid var(--border); min-height: 44px;
+  display: flex; align-items: center; gap: 8px; cursor: pointer;
+}
+.settings label:hover {background: var(--olive)}
+.settings input {height: 18px; width: 18px; accent-color: var(--ember); margin-inline: 0 4px; cursor: pointer}
+.settings b {margin-left: auto; color: var(--dim); font-size: .85rem}
+.map {background: var(--olive); border: 1px solid var(--border); overflow: clip}
+.line {display: flex; align-items: center; justify-content: space-between; gap: 8px}
+.map > .line, .legend {padding: 8px 12px}
+.map .line {border-bottom: 1px solid var(--border)}
+.map small, .legend {color: var(--dim)}
+.map svg {display: block; width: 100%; padding-inline: 8px}
+.map-ground {fill: var(--olive-light); stroke: var(--border)}
+.map-path, .map-other {fill: none; stroke-linejoin: round; stroke-linecap: round}
+.map-path {stroke: var(--route); stroke-width: 5; animation: route-in .33s ease-out}
+.map-other {stroke: var(--dim); stroke-width: 2; stroke-dasharray: 4 7; opacity: .46}
+.map-dot {fill: var(--night); stroke: var(--route); stroke-width: 3}
+.map-dot.optional {stroke: var(--dim)}
+.map text {fill: var(--white); font: 700 14px var(--body)}
+.legend {display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: .8rem; border-top: 1px solid var(--border)}
+.legend b {color: var(--white); font-family: var(--times)}
+@keyframes route-in {from {stroke-dasharray: 1; stroke-dashoffset: .35; opacity: .55} to {stroke-dasharray: 1; stroke-dashoffset: 0}}
+.ticket {position: relative; background: var(--paper); color: var(--ink); padding: 16px 24px 24px; box-shadow: 0 8px 26px var(--shadow)}
+.ticket::after {
+  content: ''; height: 7px; inset: auto 0 -7px; position: absolute;
+  background: linear-gradient(135deg, var(--paper) 25%, transparent 25%) -5px 0, linear-gradient(225deg, var(--paper) 25%, transparent 25%) -5px 0;
+  background-size: 11px 11px;
+}
+.cap {border-bottom: 2px solid currentColor; padding-bottom: 8px; font-weight: 700}
+.ticket h2 {
+  font: 800 2.6rem/.92 var(--display); text-transform: uppercase;
+  letter-spacing: -.015em; margin: 16px 0; overflow-wrap: break-word;
+}
+.ticket .setlist, .stub-deadline, .fallback {border-top: 1px dashed var(--paper-line); padding: 8px 0}
+.setlist .line {margin-bottom: 4px}
+.setlist b {font-size: .82rem}
+.song {display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: .86rem}
+.song i {font-style: normal; color: var(--ink)}
+.song time {margin-left: auto; white-space: nowrap; font: .78rem var(--times)}
+.stub-deadline strong {
+  display: block; font: 800 clamp(5rem, 8.3vw, 7rem)/.8 var(--display); letter-spacing: -.025em;
+  font-variant-numeric: tabular-nums; margin: 4px 0;
+}
+.stub-deadline span {display: block; margin-top: 8px; font-size: .88rem}
+.fallback p {margin: 2px 0; font-size: .86rem}
+.barcode {height: 19px; margin: 4px 0 16px; opacity: .7; background: repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 10px,var(--ink) 10px 14px,transparent 14px 17px,var(--ink) 17px 18px,transparent 18px 22px)}
+.actions {display: flex; gap: 8px}
+.actions button {background: var(--ink); color: var(--white); flex: 1}
+.actions button:hover {background: var(--olive-light)}
+.actions .subtle {background: transparent; color: var(--ink); border-color: var(--ink)}
+.actions .subtle:hover {background: var(--paper-edge)}
+.issued .cap {color: var(--issued)}
+footer {
+  display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  border-top: 1px solid var(--border); color: var(--dim); padding: 16px 0 24px;
+  font-size: .8rem;
+}
+.sr-only {position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap}
+
+.custom-planner {
+  border-bottom: 1px solid var(--border);
+  color: var(--dim);
+  margin: 8px 0;
+}
+.custom-planner summary {
+  width: fit-content;
+  min-height: 44px;
+  padding: 10px 0;
+  cursor: pointer;
+  font-weight: 700;
+}
+.custom-planner summary:hover {color: var(--white)}
+.custom-planner summary:focus-visible {outline: 3px solid var(--focus); outline-offset: 3px}
+.custom-planner form {padding-bottom: 12px}
+.custom-planner p {margin: 0 0 12px; max-width: 57ch}
+.ride-fields {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px}
+.ride-fields label {display: grid; gap: 4px; font-size: .9rem}
+.ride-fields input {
+  color-scheme: dark;
+  color: var(--white);
+  background: var(--olive);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font: inherit;
+  padding: 8px;
+  min-width: 0;
+  min-height: 44px;
+}
+.custom-planner button {background: var(--olive); border-color: var(--border); color: var(--white)}
+.custom-planner button:hover {border-color: var(--ember)}
+.custom-ticket h2:focus-visible {outline: 3px solid var(--ink); outline-offset: 3px}
+.custom-budget {margin: 4px 0 12px; font-size: .9rem}
+.custom-budget div {display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed var(--paper-line); padding: 8px 0}
+.custom-budget dd {margin: 0; white-space: nowrap; font-family: var(--times)}
+.custom-budget div:last-child {font-weight: 700}
+.custom-note {font-size: .85rem}
+.pass-slot:empty {display: none}
+@media (max-width: 770px) {
+  .layout {display: flex; flex-direction: column; align-items: stretch; gap: 16px}
+  .workspace {display: contents}
+  .hero {min-height: 300px; order: -4}
+  .custom-planner {order: -3; margin: 0}
+  .settings {margin: 0; order: -2}
+  .pass-slot {order: -1; margin-bottom: 8px}
+  .map text {font-size: 17px}
+}
+@media (max-width: 380px) {
+  h1 {font-size: 4rem}
+  .hero {padding-inline: 16px}
+  .modes {gap: 4px}
+  .modes button {font-size: .8rem; padding-inline: 8px}
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-path {animation: none}
+  button {transition: none}
+}
+@media print {
+  body {background: var(--print-paper); color: var(--print-ink)}
+  header, .workspace, footer, .actions {display: none}
+  .layout {display: block}
+  .ticket {max-width: 340px; box-shadow: none; border: 1px solid var(--ink)}
+  .ticket::after {display: none}
+}
