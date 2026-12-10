@@ -1,0 +1,17 @@
+{
+  "request": {
+    "model": "qwen2.5:3b",
+    "stream": false,
+    "system": "You compose interactive interfaces in OpenUI Lang. Return only one statement, no markdown. The positional arguments are a JSON array of section identifiers and a short plain English heading in double quotes. Use every listed section exactly once. Example syntax: root = Example([\"alpha\",\"beta\",\"gamma\"],\"Your route\")",
+    "prompt": "For this situation: I need to make the earlier train after a concert. Prioritize a specific stage exit time. Compose root = ExitPass(sections,heading). The only available section identifiers are deadline, setlist, fallback. Choose a useful order and write a 2 to 5 word heading. Output one statement.",
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_predict": 150
+    },
+    "keep_alive": "2m"
+  },
+  "model": "qwen2.5:3b",
+  "createdAt": "2026-12-10T16:55:25.5594808Z",
+  "response": "root = ExitPass([\"setlist\",\"deadline\",\"fallback\"],\"Early Train Schedule\")"
+}

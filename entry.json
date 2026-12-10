@@ -1,0 +1,16 @@
+{
+  "title": "Last Encore",
+  "oneLine": "Trade a concert song against the minutes to your last ride.",
+  "hook": "One more song, or the last train home?",
+  "howToTry": "Turn on coat collection and the step-free exit. Switch between the bus and the earlier train, then issue your pass.",
+  "outputs": [
+    "Timed exit pass",
+    "Feasible encore setlist",
+    "Budgeted fallback shuttle"
+  ],
+  "filmSteps": [
+    "Start on the 23:04 bus deadline with three full songs.",
+    "Collect a coat and take the ramp. The deadline moves to 22:54.",
+    "Catch the train at 23:11 and issue the 22:47 exit pass."
+  ]
+}

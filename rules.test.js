@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {makePlan,clock} from './rules.js';
+test('exact boundary keeps the complete last song',()=>{let p=makePlan();assert.equal(clock(p.leave),'23:04');assert.equal(p.complete,3)});
+test('coat and step-free allowances may consume two songs',()=>{let p=makePlan({coat:true,stepFree:true});assert.equal(clock(p.leave),'22:54');assert.equal(p.complete,1)});
+test('same allowances can put an early train before the encore',()=>{let p=makePlan({coat:true,stepFree:true,mode:'train'});assert.equal(clock(p.leave),'22:47');assert.equal(p.complete,0)});
+test('every ticket includes all legs and a later fully budgeted fallback',()=>{for(const mode of ['train','encore'])for(const coat of [true,false])for(const stepFree of [true,false])for(const buffer of [true,false]){let p=makePlan({mode,coat,stepFree,buffer});assert.equal(p.leave+p.total,p.service.departure);assert.equal(p.fallbackLeave+p.total,1428);assert.ok(p.fallbackLeave>p.leave)}});

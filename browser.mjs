@@ -1,0 +1,31 @@
+import {preview} from 'vite';
+import {chromium,expect} from '@playwright/test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+const server=await preview({base:'./',preview:{host:'127.0.0.1',port:0}});
+const port=server.httpServer.address().port;
+const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'msedge',headless:true});
+try {
+ const page=await browser.newPage({viewport:{width:1366,height:900}}), errors=[];
+ page.on('pageerror',err=>errors.push(err.message));
+ await page.goto('http://127.0.0.1:'+port);
+ await page.evaluate(()=>document.fonts.ready);
+ await fs.mkdir('proof',{recursive:true});
+ const deadline=page.locator('.stub-deadline strong');
+ await expect(deadline).toHaveText('23:04');
+ await expect(page.locator('.setlist .line b')).toHaveText('3 / 3 in full');
+ await page.screenshot({path:'proof/desktop.png',fullPage:true});
+ await page.getByLabel('Collect my coat').check();await expect(deadline).toHaveText('22:58');
+ await page.getByLabel('Step-free exit').check();await expect(deadline).toHaveText('22:54');
+ await expect(page.locator('.setlist .line b')).toHaveText('1 / 3 in full');
+ await page.getByRole('button',{name:'Catch the train'}).click();await expect(deadline).toHaveText('22:47');
+ await page.getByRole('button',{name:'Issue exit pass'}).click();await expect(page.locator('.issued')).toContainText('23:24');
+ await page.emulateMedia({media:'print'});await expect(page.locator('.workspace')).toBeHidden();await expect(deadline).toBeVisible();await page.emulateMedia({media:'screen'});
+ await page.getByRole('button',{name:'Edit plan'}).click();await expect(page.getByRole('button',{name:'Issue exit pass'})).toBeVisible();
+ await page.setViewportSize({width:390,height:844});await page.reload();await page.locator('h1').waitFor();
+ await page.evaluate(()=>document.fonts.ready);
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'mobile horizontal overflow');
+ await page.screenshot({path:'proof/mobile.png',fullPage:true});
+ assert.deepEqual(errors,[]);
+ console.log('Verified production build on desktop and mobile, interactive controls, printed state, and no page exceptions.');
+} finally {await browser.close();await new Promise(r=>server.httpServer.close(r))}
